@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КИНО КАК ИСКУССТВО — Онлайн-выставка</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dynamic-bg" id="dynamicBgA"></div>
+  <div class="dynamic-bg" id="dynamicBgB"></div>
+
+  <!-- Экран 1: Вступление -->
+  <header class="hero">
+    <div class="hero-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+        <line x1="7" y1="4" x2="7" y2="20"></line>
+        <line x1="17" y1="4" x2="17" y2="20"></line>
+      </svg>
+      <span>01 · ОНЛАЙН-ВЫСТАВКА · 2026</span>
+    </div>
+
+    <h1>КИНО КАК ИСКУССТВО</h1>
+
+       <div class="about-collection">
+      <p>
+        У кино есть удивительное свойство: оно способно сделать значительным то, на что в обычной жизни мы едва ли обратили бы внимание. 
+        Случайный взгляд, тишина между двумя репликами, движение человека в пустом пространстве, свет, падающий на стены. 
+        Иногда именно такие вещи остаются в памяти, когда сам сюжет уже начинает забываться.
+      </p>
+      <p>
+        Эта коллекция объединяет фильмы, которые по разным причинам заслуживают внимания. Здесь есть истории о любви и жестокости, 
+        одиночестве и человеческой природе, о судьбе, времени и вещах, которым не всегда удаётся найти объяснение.
+      </p>
+      <p class="about-note">
+        Это не рейтинг и не попытка определить лучшие произведения. Скорее, небольшая выставка фильмов, в которых я нахожу нечто достойное внимания.
+      </p>
+    </div>
+
+
+    <div class="hero-actions">
+      <a href="#shelf-section" class="scroll-btn">
+        <span>Открыть полку</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </a>
+      <button class="random-btn" id="randomBtn" type="button">
+        <span>Случайный фильм</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Экран 2: Реалистичная DVD-полка -->
+  <main class="shelf-section" id="shelf-section">
+    <div class="section-header">
+      <span class="step-tag">02 · КОЛЛЕКЦИЯ ИЗ 11 ИЗДАНИЙ</span>
+      <p class="hint">Наведите на корешок, чтобы выдвинуть коробку, и нажмите, чтобы рассмотреть обложку и открыть диск</p>
+    </div>
+
+    <div class="dvd-shelf" id="shelf"></div>
+    <div class="shelf-ledge"></div>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <span>КИНО КАК ИСКУССТВО · Авторская коллекция и личные наблюдения her0inn4 </span>
+      <span>Создано и разработано для учебной практики · 2026</span>
+    </div>
+    <p class="footer-legal">
+      Все тексты, отбор фильмов и дизайн проекта принадлежат автору. Кадры и видеофрагменты использованы исключительно в ознакомительных и учебных целях.
+    </p>
+  </footer>
+
+  <!-- Этап 1 при клике: Закрытый DVD-футляр с постером умеренного размера -->
+  <div class="closed-box-stage" id="closedBoxStage">
+    <div class="closed-dvd-box" id="closedDvdBox">
+      <div class="closed-box-top-bar">
+        <span>DVD</span>
+        <small>VIDEO</small>
+      </div>
+      <div class="closed-box-front" id="closedBoxFront">
+        <span class="closed-fallback-title" id="closedFallbackTitle">Название</span>
+      </div>
+      <div class="closed-box-bottom-bar"></div>
+    </div>
+  </div>
+
+  <!-- Этап 2 при клике: Раскрытый DVD-бокс (Текст слева + Круглый диск с постером справа) + Телевизор -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-layout" id="modalLayout">
+      <button class="close-btn" id="closeModal" aria-label="Закрыть">✕</button>
+
+      <!-- Пластиковый DVD-футляр ровно 50/50 -->
+      <div class="book-scene">
+        <article class="dvd-case-open" id="bookSpread">
+          
+          <!-- Левая створка: Буклет с текстом (без дублирования постера!) -->
+          <div class="case-wing left-wing">
+            <div class="case-clasp top-clasp"></div>
+            <div class="case-clasp bottom-clasp"></div>
+
+            <div class="booklet-sheet">
+              <div class="world-badge" id="cardWorld">01 · Визуальная заметка</div>
+              <h2 id="cardTitle">Название фильма</h2>
+              <div class="meta-line" id="cardMeta">Режиссёр • Страна • Год</div>
+
+              <div class="visual-note-box">
+                <h4>ВИЗУАЛЬНЫЙ ЯЗЫК</h4>
+                <p id="cardVisual">Описание визуального языка...</p>
+              </div>
+
+              <div class="impression-wrapper" id="impressionWrapper">
+                <div class="spoiler-bar" id="spoilerBar">
+                  <div class="spoiler-info">
+                    <span class="spoiler-tag">СПОЙЛЕРЫ</span>
+                    <span>В тексте есть подробности сюжета</span>
+                  </div>
+                  <button class="reveal-btn" id="revealBtn" type="button">Читать</button>
+                </div>
+
+                <div class="impression-text" id="impressionText">
+                  <h4>ЛИЧНОЕ ВПЕЧАТЛЕНИЕ</h4>
+                  <p id="cardWhy">Текст впечатления...</p>
+                  <blockquote class="film-quote" id="cardQuote">«Цитата»</blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Центральный шарнир коробки -->
+          <div class="case-hinge">
+            <div class="hinge-pin"></div>
+            <div class="hinge-pin"></div>
+          </div>
+
+          <!-- Правая створка: Крупный вращающийся DVD-диск с постером + Палитра и кнопки -->
+          <div class="case-wing right-wing">
+            <div class="disc-tray-area">
+              <div class="disc-tray-recess">
+                <div class="physical-disc" id="physicalDisc">
+                  <div class="disc-sheen"></div>
+                  <div class="disc-clear-ring">
+                    <div class="disc-mirror-band">
+                      <div class="disc-hole"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="right-bottom-controls">
+              <div class="palette-section">
+                <span class="palette-label">ЦВЕТОВАЯ ПАЛИТРА КАДРА</span>
+                <div class="palette-swatches" id="cardPalette"></div>
+              </div>
+
+              <div class="card-nav">
+                <button class="nav-btn" id="prevBtn" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  Предыдущий
+                </button>
+                <button class="nav-btn" id="nextBtn" type="button">
+                  Следующий
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </article>
+      </div>
+
+      <!-- Справа: Ретро-телевизор Trinitron CRT -->
+      <div class="crt-tv-unit" id="videoTile">
+        <div class="crt-bezel">
+          <div class="crt-screen">
+            <video id="modalVideo" autoplay loop muted playsinline></video>
+            <div class="crt-scanlines"></div>
+            <div class="crt-glass-glare"></div>
+          </div>
+        </div>
+        <div class="crt-bottom-panel">
+          <span class="crt-brand">TRINITRON · CRT</span>
+          <div class="crt-controls">
+            <span class="crt-knob"></span>
+            <span class="crt-knob"></span>
+            <span class="crt-power-led"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+   <script src="script.js"></script>
+  <script src="media-loader.js"></script>
+  <script src="shelf.js"></script>
+</body>
+</html>
