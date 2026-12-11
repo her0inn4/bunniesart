@@ -1,4 +1,3 @@
-// Модуль умной подгрузки изображений и видеофайлов
 const MediaLoader = {
   findImage(candidates, onSuccess, onFail) {
     let i = 0;
@@ -17,24 +16,19 @@ const MediaLoader = {
   },
 
   loadVideo(videoElement, containerElement, shortNum) {
-    containerElement.classList.add("hidden");
+    containerElement.classList.remove("hidden");
     videoElement.pause();
-    videoElement.removeAttribute("src");
-    videoElement.load();
 
     const candidates = [`media/media${shortNum}.mp4`, `media/media${shortNum}.webm`];
     let idx = 0;
 
     function tryNext() {
-      if (idx >= candidates.length) {
-        containerElement.classList.add("hidden");
-        return;
-      }
+      if (idx >= candidates.length) return;
       videoElement.src = candidates[idx++];
+      videoElement.load();
     }
 
-    videoElement.onloadeddata = () => {
-      containerElement.classList.remove("hidden");
+    videoElement.oncanplay = () => {
       videoElement.play().catch(() => {});
     };
 
@@ -42,8 +36,7 @@ const MediaLoader = {
     tryNext();
   },
 
-  stopVideo(videoElement, containerElement) {
+  stopVideo(videoElement) {
     videoElement.pause();
-    containerElement.classList.add("hidden");
   }
 };

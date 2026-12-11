@@ -24,7 +24,7 @@
 
     <h1>КИНО КАК ИСКУССТВО</h1>
 
-       <div class="about-collection">
+    <div class="about-collection">
       <p>
         У кино есть удивительное свойство: оно способно сделать значительным то, на что в обычной жизни мы едва ли обратили бы внимание. 
         Случайный взгляд, тишина между двумя репликами, движение человека в пустом пространстве, свет, падающий на стены. 
@@ -38,7 +38,6 @@
         Это не рейтинг и не попытка определить лучшие произведения. Скорее, небольшая выставка фильмов, в которых я нахожу нечто достойное внимания.
       </p>
     </div>
-
 
     <div class="hero-actions">
       <a href="#shelf-section" class="scroll-btn">
@@ -67,15 +66,15 @@
 
   <footer>
     <div class="footer-main">
-      <span>КИНО КАК ИСКУССТВО · Авторская коллекция и личные наблюдения her0inn4 </span>
+      <span>КИНО КАК ИСКУССТВО · Авторская коллекция и личные наблюдения</span>
       <span>Создано и разработано для учебной практики · 2026</span>
     </div>
     <p class="footer-legal">
-      Все тексты, отбор фильмов и дизайн проекта принадлежат автору. Кадры и видеофрагменты использованы исключительно в ознакомительных и учебных целях.
+      Все тексты, отбор фильмов и дизайн проекта принадлежат автору her0inn4 . Кадры и видеофрагменты использованы исключительно в ознакомительных и учебных целях.
     </p>
   </footer>
 
-  <!-- Этап 1 при клике: Закрытый DVD-футляр с постером умеренного размера -->
+  <!-- Этап 1 при клике: Закрытый DVD-футляр с постером -->
   <div class="closed-box-stage" id="closedBoxStage">
     <div class="closed-dvd-box" id="closedDvdBox">
       <div class="closed-box-top-bar">
@@ -89,16 +88,15 @@
     </div>
   </div>
 
-  <!-- Этап 2 при клике: Раскрытый DVD-бокс (Текст слева + Круглый диск с постером справа) + Телевизор -->
+  <!-- Этап 2 при клике: Раскрытый DVD-бокс + Ретро-телевизор -->
   <div class="modal-overlay" id="modal">
     <div class="modal-layout" id="modalLayout">
       <button class="close-btn" id="closeModal" aria-label="Закрыть">✕</button>
 
-      <!-- Пластиковый DVD-футляр ровно 50/50 -->
       <div class="book-scene">
         <article class="dvd-case-open" id="bookSpread">
           
-          <!-- Левая створка: Буклет с текстом (без дублирования постера!) -->
+          <!-- Левая створка: Буклет с текстом -->
           <div class="case-wing left-wing">
             <div class="case-clasp top-clasp"></div>
             <div class="case-clasp bottom-clasp"></div>
@@ -137,7 +135,7 @@
             <div class="hinge-pin"></div>
           </div>
 
-          <!-- Правая створка: Крупный вращающийся DVD-диск с постером + Палитра и кнопки -->
+          <!-- Правая створка: Вращающийся диск + Палитра и кнопки -->
           <div class="case-wing right-wing">
             <div class="disc-tray-area">
               <div class="disc-tray-recess">
@@ -184,7 +182,7 @@
       <div class="crt-tv-unit" id="videoTile">
         <div class="crt-bezel">
           <div class="crt-screen">
-            <video id="modalVideo" autoplay loop muted playsinline></video>
+            <video id="modalVideo" autoplay loop muted playsinline preload="auto"></video>
             <div class="crt-scanlines"></div>
             <div class="crt-glass-glare"></div>
           </div>
@@ -202,7 +200,7 @@
     </div>
   </div>
 
-   <script src="script.js"></script>
+  <script src="script.js"></script>
   <script src="media-loader.js"></script>
   <script src="shelf.js"></script>
 </body>

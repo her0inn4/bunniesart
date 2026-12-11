@@ -196,3 +196,9 @@ document.getElementById("closeModal").addEventListener("click", closeFilm);
 document.getElementById("prevBtn").addEventListener("click", () => flipToFilm((currentIndex - 1 + films.length) % films.length));
 document.getElementById("nextBtn").addEventListener("click", () => flipToFilm((currentIndex + 1) % films.length));
 modal.addEventListener("click", (e) => { if (e.target === modal) closeFilm(); });
+// Фоновая предзагрузка постеров при открытии страницы
+window.addEventListener("load", () => {
+  films.forEach((f) => {
+    MediaLoader.findImage([`media/poster${f.num}.jpg`, `media/poster${f.num}.jpeg`, `media/poster${f.num}.png`], () => {});
+  });
+});

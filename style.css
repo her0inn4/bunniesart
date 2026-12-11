@@ -941,3 +941,16 @@ footer {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
+/* Гарантированное отображение телевизора и аккуратная прокрутка буклета */
+.crt-tv-unit,
+.crt-tv-unit.hidden {
+  display: block !important;
+}
+
+.booklet-sheet {
+  max-height: 430px;
+  overflow-y: auto;
+  justify-content: flex-start !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
