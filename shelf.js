@@ -202,3 +202,33 @@ window.addEventListener("load", () => {
     MediaLoader.findImage([`media/poster${f.num}.jpg`, `media/poster${f.num}.jpeg`, `media/poster${f.num}.png`], () => {});
   });
 });
+// Автоматическая реакция на касание и скольжение пальцем по полке (для смартфонов)
+let lastTouchedIndex = -1;
+
+function handleShelfTouch(e) {
+  if (isAnimating || modal.classList.contains("active")) return;
+  const touch = e.touches[0];
+  if (!touch) return;
+
+  // Определяем, над каким элементом сейчас находится палец
+  const target = document.elementFromPoint(touch.clientX, touch.clientY);
+  const spine = target ? target.closest(".dvd-spine") : null;
+
+  if (spine) {
+    const idx = Number(spine.dataset.index);
+    if (idx !== lastTouchedIndex) {
+      lastTouchedIndex = idx;
+      shelf.querySelectorAll(".dvd-spine").forEach((el, i) => {
+        el.classList.toggle("touch-hover", i === idx);
+      });
+      setHoverBackground(idx);
+    }
+  }
+}
+
+shelf.addEventListener("touchstart", handleShelfTouch, { passive: true });
+shelf.addEventListener("touchmove", handleShelfTouch, { passive: true });
+shelf.addEventListener("touchend", () => {
+  lastTouchedIndex = -1;
+  shelf.querySelectorAll(".dvd-spine").forEach((el) => el.classList.remove("touch-hover"));
+});
